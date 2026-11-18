@@ -7,3 +7,5 @@
 - [x] Configure static prerender output and GitHub Pages deployment for KOTADORIASAREES
 - [x] Admin CRM: leads database, admin-only sign-in, /admin/crm pages
 - [x] Connect contact/inquiry form submissions to CRM leads (guest-safe)
+- [ ] Build secure SEO management panel for existing pages, products, collections, and journal posts
+- [ ] Apply published SEO metadata to storefront pages and verify sitemap, canonical, robots, and structured data
