@@ -71,6 +71,75 @@ export type Database = {
         }
         Relationships: []
       }
+      page_seo_settings: {
+        Row: {
+          canonical_url: string | null
+          created_at: string
+          description: string | null
+          focus_keyword: string | null
+          id: string
+          image_alt: string | null
+          is_followable: boolean
+          is_indexable: boolean
+          og_description: string | null
+          og_image: string | null
+          og_title: string | null
+          page_key: string
+          page_path: string
+          page_type: string
+          secondary_keywords: string | null
+          slug: string | null
+          status: string
+          title: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          canonical_url?: string | null
+          created_at?: string
+          description?: string | null
+          focus_keyword?: string | null
+          id?: string
+          image_alt?: string | null
+          is_followable?: boolean
+          is_indexable?: boolean
+          og_description?: string | null
+          og_image?: string | null
+          og_title?: string | null
+          page_key: string
+          page_path: string
+          page_type: string
+          secondary_keywords?: string | null
+          slug?: string | null
+          status?: string
+          title?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          canonical_url?: string | null
+          created_at?: string
+          description?: string | null
+          focus_keyword?: string | null
+          id?: string
+          image_alt?: string | null
+          is_followable?: boolean
+          is_indexable?: boolean
+          og_description?: string | null
+          og_image?: string | null
+          og_title?: string | null
+          page_key?: string
+          page_path?: string
+          page_type?: string
+          secondary_keywords?: string | null
+          slug?: string | null
+          status?: string
+          title?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
