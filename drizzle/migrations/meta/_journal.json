@@ -8,6 +8,13 @@
       "when": 1795153970711,
       "tag": "0000_create_page_seo_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795250033870,
+      "tag": "0001_publish_page_seo_snapshots",
+      "breakpoints": true
     }
   ]
 }

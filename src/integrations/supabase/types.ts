@@ -87,6 +87,7 @@ export type Database = {
           page_key: string
           page_path: string
           page_type: string
+          published_snapshot: Json | null
           secondary_keywords: string | null
           slug: string | null
           status: string
@@ -109,6 +110,7 @@ export type Database = {
           page_key: string
           page_path: string
           page_type: string
+          published_snapshot?: Json | null
           secondary_keywords?: string | null
           slug?: string | null
           status?: string
@@ -131,6 +133,7 @@ export type Database = {
           page_key?: string
           page_path?: string
           page_type?: string
+          published_snapshot?: Json | null
           secondary_keywords?: string | null
           slug?: string | null
           status?: string

@@ -28,6 +28,7 @@ import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as AdminCrmIndexRouteImport } from './routes/admin.crm.index'
+import { Route as AdminSeoIndexRouteImport } from './routes/admin.seo.index'
 import { Route as AdminCrmLeadsIndexRouteImport } from './routes/admin.crm.leads.index'
 import { Route as AdminCrmLeadsIdRouteImport } from './routes/admin.crm.leads.$id'
 
@@ -126,6 +127,11 @@ const AdminCrmIndexRoute = AdminCrmIndexRouteImport.update({
   path: '/crm/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSeoIndexRoute = AdminSeoIndexRouteImport.update({
+  id: '/seo/',
+  path: '/seo/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminCrmLeadsIndexRoute = AdminCrmLeadsIndexRouteImport.update({
   id: '/crm/leads/',
   path: '/crm/leads/',
@@ -157,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/admin/crm/': typeof AdminCrmIndexRoute
+  '/admin/seo/': typeof AdminSeoIndexRoute
   '/admin/crm/leads/$id': typeof AdminCrmLeadsIdRoute
   '/admin/crm/leads/': typeof AdminCrmLeadsIndexRoute
 }
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/collections': typeof CollectionsIndexRoute
   '/journal': typeof JournalIndexRoute
   '/admin/crm': typeof AdminCrmIndexRoute
+  '/admin/seo': typeof AdminSeoIndexRoute
   '/admin/crm/leads/$id': typeof AdminCrmLeadsIdRoute
   '/admin/crm/leads': typeof AdminCrmLeadsIndexRoute
 }
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/admin/crm/': typeof AdminCrmIndexRoute
+  '/admin/seo/': typeof AdminSeoIndexRoute
   '/admin/crm/leads/$id': typeof AdminCrmLeadsIdRoute
   '/admin/crm/leads/': typeof AdminCrmLeadsIndexRoute
 }
@@ -228,6 +237,7 @@ export interface FileRouteTypes {
     | '/collections/'
     | '/journal/'
     | '/admin/crm/'
+    | '/admin/seo/'
     | '/admin/crm/leads/$id'
     | '/admin/crm/leads/'
   fileRoutesByTo: FileRoutesByTo
@@ -250,6 +260,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/journal'
     | '/admin/crm'
+    | '/admin/seo'
     | '/admin/crm/leads/$id'
     | '/admin/crm/leads'
   id:
@@ -273,6 +284,7 @@ export interface FileRouteTypes {
     | '/collections/'
     | '/journal/'
     | '/admin/crm/'
+    | '/admin/seo/'
     | '/admin/crm/leads/$id'
     | '/admin/crm/leads/'
   fileRoutesById: FileRoutesById
@@ -432,6 +444,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCrmIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/seo/': {
+      id: '/admin/seo/'
+      path: '/seo'
+      fullPath: '/admin/seo/'
+      preLoaderRoute: typeof AdminSeoIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/crm/leads/': {
       id: '/admin/crm/leads/'
       path: '/crm/leads'
@@ -452,6 +471,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
   AdminCrmIndexRoute: typeof AdminCrmIndexRoute
+  AdminSeoIndexRoute: typeof AdminSeoIndexRoute
   AdminCrmLeadsIdRoute: typeof AdminCrmLeadsIdRoute
   AdminCrmLeadsIndexRoute: typeof AdminCrmLeadsIndexRoute
 }
@@ -459,6 +479,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
   AdminCrmIndexRoute: AdminCrmIndexRoute,
+  AdminSeoIndexRoute: AdminSeoIndexRoute,
   AdminCrmLeadsIdRoute: AdminCrmLeadsIdRoute,
   AdminCrmLeadsIndexRoute: AdminCrmLeadsIndexRoute,
 }
