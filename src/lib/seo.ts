@@ -9,8 +9,7 @@ import type { Tables } from "@/integrations/supabase/types";
 export type SeoSettings = Tables<"page_seo_settings">;
 export type SeoPageType = "page" | "product" | "collection" | "article";
 
-export type SeoValues = Pick<
-  SeoSettings,
+type SeoTextKey =
   | "title"
   | "description"
   | "slug"
@@ -20,10 +19,14 @@ export type SeoValues = Pick<
   | "image_alt"
   | "og_title"
   | "og_description"
-  | "og_image"
-  | "is_indexable"
-  | "is_followable"
->;
+  | "og_image";
+
+export type SeoValues = {
+  [Key in SeoTextKey]: NonNullable<SeoSettings[Key]>;
+} & {
+  is_indexable: SeoSettings["is_indexable"];
+  is_followable: SeoSettings["is_followable"];
+};
 
 export type SeoPage = {
   page_key: string;
@@ -160,7 +163,7 @@ function productPage(product: Product): SeoPage {
     product.shortDescription,
     {
       page_type: "product",
-      image_alt: product.images[0]?.alt,
+      image_alt: product.images[0]?.alt ?? "",
       og_title: title,
       og_description: product.shortDescription,
     },
@@ -206,10 +209,23 @@ export function isSeoPageType(value: string): value is SeoPageType {
   return value === "page" || value === "product" || value === "collection" || value === "article";
 }
 
-export function mergeSeoValues(pageInfo: SeoPage, saved?: Partial<SeoValues> | null): SeoValues {
+export function mergeSeoValues(pageInfo: SeoPage, saved?: Partial<SeoSettings> | null): SeoValues {
+  const savedText = (key: SeoTextKey) => {
+    const value = saved?.[key];
+    return typeof value === "string" ? value : pageInfo.defaults[key];
+  };
+
   return {
-    ...pageInfo.defaults,
-    ...saved,
+    title: savedText("title"),
+    description: savedText("description"),
+    slug: savedText("slug"),
+    canonical_url: savedText("canonical_url"),
+    focus_keyword: savedText("focus_keyword"),
+    secondary_keywords: savedText("secondary_keywords"),
+    image_alt: savedText("image_alt"),
+    og_title: savedText("og_title"),
+    og_description: savedText("og_description"),
+    og_image: savedText("og_image"),
     is_indexable: saved?.is_indexable ?? pageInfo.defaults.is_indexable,
     is_followable: saved?.is_followable ?? pageInfo.defaults.is_followable,
   };
