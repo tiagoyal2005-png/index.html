@@ -39,6 +39,14 @@ export type SeoPage = {
 
 const seoBase = "https://kotadoriasarees.shop";
 
+export function seoCanonicalHead(pagePath: string) {
+  const url = `${seoBase}${pagePath}`;
+  return {
+    meta: [{ property: "og:url" as const, content: url }],
+    links: [{ rel: "canonical" as const, href: url }],
+  };
+}
+
 function page(
   page_key: string,
   page_path: string,

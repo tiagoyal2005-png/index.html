@@ -33,6 +33,7 @@ export type Database = {
           subject: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -95,6 +96,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           canonical_url?: string | null
           created_at?: string
@@ -149,6 +151,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -166,7 +169,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_owner_admin: { Args: never; Returns: boolean }
+      claim_owner_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

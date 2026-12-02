@@ -15,6 +15,13 @@
       "when": 1795250033870,
       "tag": "0001_publish_page_seo_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796190696761,
+      "tag": "0002_secure_public_seo_snapshots",
+      "breakpoints": true
     }
   ]
 }

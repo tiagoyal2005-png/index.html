@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Public SEO metadata reads only published snapshots in the browser, while admin drafts use authenticated server functions; this keeps unpublished SEO text private without implying GitHub Pages can update static crawler HTML at runtime.

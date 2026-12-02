@@ -66,7 +66,8 @@ export const getAdminSeoSettings = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { data, error } = await context.supabase
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
       .from("page_seo_settings")
       .select("*")
       .order("page_path", { ascending: true });
@@ -82,15 +83,16 @@ export const saveSeoDraft = createServerFn({ method: "POST" })
     const page = requirePage(data.page_key);
     const values = validateValues(data.values);
     if (!isSeoPageType(page.page_type)) throw new Error("Invalid page type.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const { data: previous, error: previousError } = await context.supabase
+    const { data: previous, error: previousError } = await supabaseAdmin
       .from("page_seo_settings")
       .select("published_snapshot")
       .eq("page_key", page.page_key)
       .maybeSingle();
     if (previousError) throw new Error("Could not save SEO draft.");
 
-    const { error } = await context.supabase.from("page_seo_settings").upsert(
+    const { error } = await supabaseAdmin.from("page_seo_settings").upsert(
       {
         page_key: page.page_key,
         page_type: page.page_type,
@@ -114,8 +116,9 @@ export const publishSeoSettings = createServerFn({ method: "POST" })
     const page = requirePage(data.page_key);
     const values = validateValues(data.values);
     if (!isSeoPageType(page.page_type)) throw new Error("Invalid page type.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const { error } = await context.supabase.from("page_seo_settings").upsert(
+    const { error } = await supabaseAdmin.from("page_seo_settings").upsert(
       {
         page_key: page.page_key,
         page_type: page.page_type,
@@ -137,7 +140,8 @@ export const restoreSeoDefaults = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const page = requirePage(data.page_key);
-    const { error } = await context.supabase
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
       .from("page_seo_settings")
       .delete()
       .eq("page_key", page.page_key);

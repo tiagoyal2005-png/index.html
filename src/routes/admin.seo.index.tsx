@@ -204,7 +204,7 @@ function SeoManagementPage() {
       <div className="border-l-2 border-primary bg-secondary/50 px-4 py-3 text-sm leading-relaxed">
         <p className="font-medium">GitHub Pages publishing</p>
         <p className="mt-1 text-muted-foreground">
-          Published settings update page metadata when the site loads. Search and social crawlers read the static pages, so changes to their saved HTML and sitemap require a site redeployment.
+          Published settings update metadata in visitors’ browsers. GitHub Pages serves static HTML to search and social crawlers, so those files stay unchanged until the saved values are included in a new static build.
         </p>
       </div>
 

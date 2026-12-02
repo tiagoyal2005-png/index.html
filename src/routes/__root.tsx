@@ -20,6 +20,69 @@ import { Toaster } from "@/components/ui/sonner";
 import { StoreProvider } from "@/lib/store";
 import { GA_MEASUREMENT_ID } from "@/lib/ga-id";
 import { site } from "@/data/site";
+import { supabase } from "@/integrations/supabase/client";
+import { readPublishedSnapshot, seoPages, type SeoPage, type SeoValues } from "@/lib/seo";
+
+function setMetaTag(attribute: "name" | "property", key: string, value: string) {
+  const tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+  if (!value) {
+    tag?.remove();
+    return;
+  }
+
+  const nextTag = tag ?? document.createElement("meta");
+  if (!tag) {
+    nextTag.setAttribute(attribute, key);
+    document.head.append(nextTag);
+  }
+  nextTag.content = value;
+}
+
+function setCanonical(url: string) {
+  const tag = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!url) {
+    tag?.remove();
+    return;
+  }
+
+  const nextTag = tag ?? document.createElement("link");
+  if (!tag) {
+    nextTag.rel = "canonical";
+    document.head.append(nextTag);
+  }
+  nextTag.href = url;
+}
+
+function applySeoValues(page: SeoPage, values: SeoValues) {
+  const canonical = values.canonical_url || page.defaults.canonical_url;
+  const image = values.og_image;
+  let validImage = "";
+  if (image) {
+    try {
+      const parsed = new URL(image);
+      if (parsed.protocol === "https:") validImage = image;
+    } catch {
+      validImage = "";
+    }
+  }
+
+  document.title = values.title || page.defaults.title;
+  setMetaTag("name", "description", values.description);
+  setMetaTag("name", "robots", `${values.is_indexable ? "index" : "noindex"}, ${values.is_followable ? "follow" : "nofollow"}`);
+  setMetaTag("property", "og:site_name", "Kota Doria");
+  setMetaTag("property", "og:title", values.og_title || values.title);
+  setMetaTag("property", "og:description", values.og_description || values.description);
+  setMetaTag("property", "og:url", canonical);
+  setMetaTag("property", "og:type", page.page_type === "product" ? "product" : page.page_type === "article" ? "article" : "website");
+  setMetaTag("property", "og:image", validImage);
+  setMetaTag("property", "og:image:alt", validImage ? values.image_alt : "");
+  setMetaTag("name", "twitter:card", validImage ? "summary_large_image" : "summary");
+  setMetaTag("name", "twitter:title", values.og_title || values.title);
+  setMetaTag("name", "twitter:description", values.og_description || values.description);
+  setMetaTag("name", "twitter:image", validImage);
+  setMetaTag("name", "twitter:image:alt", validImage ? values.image_alt : "");
+  setCanonical(canonical);
+}
 
 function NotFoundComponent() {
   return (
@@ -188,9 +251,37 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isAdmin = useRouterState({
-    select: (s) => s.location.pathname.startsWith("/admin"),
-  });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdmin = pathname.startsWith("/admin");
+
+  useEffect(() => {
+    if (isAdmin) return;
+    const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
+    const page = seoPages.find((entry) => entry.page_path === normalizedPath);
+    if (!page) return;
+
+    applySeoValues(page, page.defaults);
+    let cancelled = false;
+    void (async () => {
+      try {
+        const { data, error } = await supabase
+          .from("page_seo_settings")
+          .select("page_key, published_snapshot")
+          .eq("page_key", page.page_key)
+          .not("published_snapshot", "is", null)
+          .maybeSingle();
+        if (cancelled || error || !data) return;
+        const published = readPublishedSnapshot(data.published_snapshot);
+        if (published) applySeoValues(page, published);
+      } catch {
+        // The static page metadata remains the fallback if the public settings read fails.
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin, pathname]);
 
   if (isAdmin) {
     // Admin CRM is kept separate from the storefront chrome.
