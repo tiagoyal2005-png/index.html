@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Add the Kota Doria Sarees footer branding, centralized contact placeholders, and Privacy Policy page
 - [x] Insert Google Search Console verification meta tag in root head
 - [x] Fix /search build error (create search route, typecheck)
 - [ ] Publish so verification tag is live, then verify with Search Console + submit sitemap

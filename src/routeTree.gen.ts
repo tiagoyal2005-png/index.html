@@ -17,6 +17,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CraftRouteImport } from './routes/craft'
 import { Route as HeritageRouteImport } from './routes/heritage'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SuitsRouteImport } from './routes/suits'
@@ -70,6 +71,11 @@ const CraftRoute = CraftRouteImport.update({
 const HeritageRoute = HeritageRouteImport.update({
   id: '/heritage',
   path: '/heritage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/craft': typeof CraftRoute
   '/heritage': typeof HeritageRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
   '/suits': typeof SuitsRoute
@@ -175,6 +182,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/craft': typeof CraftRoute
   '/heritage': typeof HeritageRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
   '/suits': typeof SuitsRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/craft': typeof CraftRoute
   '/heritage': typeof HeritageRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
   '/suits': typeof SuitsRoute
@@ -226,6 +235,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/craft'
     | '/heritage'
+    | '/privacy-policy'
     | '/search'
     | '/shop'
     | '/suits'
@@ -249,6 +259,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/craft'
     | '/heritage'
+    | '/privacy-policy'
     | '/search'
     | '/shop'
     | '/suits'
@@ -273,6 +284,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/craft'
     | '/heritage'
+    | '/privacy-policy'
     | '/search'
     | '/shop'
     | '/suits'
@@ -298,6 +310,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CraftRoute: typeof CraftRoute
   HeritageRoute: typeof HeritageRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SearchRoute: typeof SearchRoute
   ShopRoute: typeof ShopRoute
   SuitsRoute: typeof SuitsRoute
@@ -365,6 +378,13 @@ declare module '@tanstack/react-router' {
       path: '/heritage'
       fullPath: '/heritage'
       preLoaderRoute: typeof HeritageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -495,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CraftRoute: CraftRoute,
   HeritageRoute: HeritageRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   SearchRoute: SearchRoute,
   ShopRoute: ShopRoute,
   SuitsRoute: SuitsRoute,

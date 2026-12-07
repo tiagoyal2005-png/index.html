@@ -3,9 +3,11 @@ import { site } from "@/data/site";
 
 /** Floating WhatsApp client-care button. */
 export function WhatsAppButton() {
+  if (!site.contact.whatsappNumber) return null;
+
   return (
     <a
-      href={site.whatsappUrl}
+      href={`https://wa.me/${site.contact.whatsappNumber.replace(/\D/g, "")}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Kota Doria client care on WhatsApp"

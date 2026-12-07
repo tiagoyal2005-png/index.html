@@ -1,17 +1,23 @@
-/** ACTDF — brand configuration. Single source of truth for contact + navigation. */
+/** Kota Doria — brand configuration. Single source of truth for contact + navigation. */
 export const site = {
   name: "ACTDF",
   nameDisplay: "ACTDF",
+  footerBrandName: "Kota Doria Sarees",
+  footerStatement: "Handwoven in Kota, Rajasthan, for a contemporary Indian wardrobe.",
   tagline: "Kota Doria · Reimagined",
   statement:
     "ACTDF brings the lightness and character of Kota Doria into a contemporary Indian wardrobe.",
   domain: "actdf.in",
-  email: "care@actdf.in",
-  phone: "+916687243567",
-  phoneDisplay: "+91 66872 43567",
-  whatsappUrl:
-    "https://wa.me/916687243567?text=Hello%20ACTDF%2C%20I%27d%20like%20help%20choosing%20a%20saree.",
   address: "India · Online atelier",
+  contact: {
+    email: "",
+    emailPlaceholder: "Email address to be updated",
+    phone: "",
+    phoneDisplay: "",
+    phonePlaceholder: "Phone number to be updated",
+    whatsappNumber: "",
+    whatsappPlaceholder: "WhatsApp number to be updated",
+  },
 
   /** Placeholders — replace with real profile URLs when available. */
   socials: [

@@ -15,6 +15,7 @@ const staticPages = [
   "/craft",
   "/journal",
   "/contact",
+  "/privacy-policy",
   "/account",
   "/wishlist",
   "/bag",

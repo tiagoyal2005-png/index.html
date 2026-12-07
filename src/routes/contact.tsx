@@ -14,6 +14,8 @@ export const Route = createFileRoute("/contact")({
       },
       { property: "og:title", content: "Contact & Client Care — Kota Doria" },
       { property: "og:description", content: "Client care for sizing, orders, bridal commissions and saree care." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ContactPage,
@@ -41,19 +43,36 @@ function ContactPage() {
             <h2 className="eyebrow">Direct</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href={`mailto:${site.email}`} className="link-underline">
-                  {site.email}
-                </a>
+                {site.contact.email ? (
+                  <a href={`mailto:${site.contact.email}`} className="link-underline">
+                    {site.contact.email}
+                  </a>
+                ) : (
+                  <span>{site.contact.emailPlaceholder}</span>
+                )}
               </li>
               <li>
-                <a href={`tel:${site.phone}`} className="link-underline">
-                  {site.phoneDisplay}
-                </a>
+                {site.contact.phone ? (
+                  <a href={`tel:${site.contact.phone}`} className="link-underline">
+                    {site.contact.phoneDisplay || site.contact.phone}
+                  </a>
+                ) : (
+                  <span>{site.contact.phonePlaceholder}</span>
+                )}
               </li>
               <li>
-                <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="link-underline">
-                  WhatsApp client care
-                </a>
+                {site.contact.whatsappNumber ? (
+                  <a
+                    href={`https://wa.me/${site.contact.whatsappNumber.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline"
+                  >
+                    WhatsApp client care
+                  </a>
+                ) : (
+                  <span>{site.contact.whatsappPlaceholder}</span>
+                )}
               </li>
             </ul>
           </div>

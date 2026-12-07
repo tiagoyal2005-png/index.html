@@ -13,7 +13,7 @@ export function Footer() {
       <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4 lg:py-20">
         <div>
           <Wordmark />
-          <p className="mt-6 max-w-xs text-sm text-muted-foreground">{site.statement}</p>
+          <p className="mt-6 max-w-xs text-sm text-muted-foreground">{site.footerStatement}</p>
           <p className="mt-5 text-xs uppercase tracking-[0.16em] text-muted-foreground">
             {site.address}
           </p>
@@ -129,15 +129,28 @@ export function Footer() {
 
       <div className="border-t border-border">
         <div className="container-page flex flex-col gap-3 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.name}. Handwoven in Kota, Rajasthan.</p>
+          <p>© 2026 {site.footerBrandName}. All Rights Reserved.</p>
+          <nav aria-label="Legal">
+            <Link to="/privacy-policy" className="link-underline hover:text-foreground">
+              Privacy Policy
+            </Link>
+          </nav>
           <p>
-            <a href={`mailto:${site.email}`} className="link-underline">
-              {site.email}
-            </a>
+            {site.contact.email ? (
+              <a href={`mailto:${site.contact.email}`} className="link-underline">
+                {site.contact.email}
+              </a>
+            ) : (
+              <span>{site.contact.emailPlaceholder}</span>
+            )}
             <span className="px-2">·</span>
-            <a href={`tel:${site.phone}`} className="link-underline">
-              {site.phoneDisplay}
-            </a>
+            {site.contact.phone ? (
+              <a href={`tel:${site.contact.phone}`} className="link-underline">
+                {site.contact.phoneDisplay || site.contact.phone}
+              </a>
+            ) : (
+              <span>{site.contact.phonePlaceholder}</span>
+            )}
           </p>
         </div>
       </div>

@@ -172,8 +172,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Organization",
           name: "Kota Doria",
           description: site.statement,
-          email: `mailto:${site.email}`,
-          telephone: site.phone,
+          ...(site.contact.email ? { email: `mailto:${site.contact.email}` } : {}),
+          ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
           url: `https://${site.domain}`,
           address: {
             "@type": "PostalAddress",
