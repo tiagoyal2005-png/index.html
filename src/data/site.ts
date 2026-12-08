@@ -10,12 +10,12 @@ export const site = {
   domain: "actdf.in",
   address: "India · Online atelier",
   contact: {
-    email: "",
+    email: "tiagoyal2005@gmail.com",
     emailPlaceholder: "Email address to be updated",
-    phone: "",
-    phoneDisplay: "",
+    phone: "+916378666924",
+    phoneDisplay: "+91 6378666924",
     phonePlaceholder: "Phone number to be updated",
-    whatsappNumber: "",
+    whatsappNumber: "916378666924",
     whatsappPlaceholder: "WhatsApp number to be updated",
   },
 

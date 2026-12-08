@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MessageCircle, Phone } from "lucide-react";
 import { site, policies } from "@/data/site";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -75,6 +77,32 @@ function ContactPage() {
                 )}
               </li>
             </ul>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {site.contact.whatsappNumber ? (
+                <Button asChild variant="outline" size="lg">
+                  <a
+                    href={`https://wa.me/${site.contact.whatsappNumber.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Message client care on WhatsApp at ${site.contact.phoneDisplay || site.contact.phone}`}
+                  >
+                    <MessageCircle aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                </Button>
+              ) : null}
+              {site.contact.phone ? (
+                <Button asChild variant="outline" size="lg">
+                  <a
+                    href={`tel:${site.contact.phone}`}
+                    aria-label={`Call client care at ${site.contact.phoneDisplay || site.contact.phone}`}
+                  >
+                    <Phone aria-hidden="true" />
+                    Call
+                  </a>
+                </Button>
+              ) : null}
+            </div>
           </div>
           <div>
             <h2 className="eyebrow">Studio</h2>
