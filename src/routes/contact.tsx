@@ -46,18 +46,24 @@ function ContactPage() {
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 {site.contact.email ? (
-                  <a href={`mailto:${site.contact.email}`} className="link-underline">
-                    {site.contact.email}
-                  </a>
+                  <>
+                    <span className="text-muted-foreground">Email: </span>
+                    <a href={`mailto:${site.contact.email}`} className="link-underline">
+                      {site.contact.email}
+                    </a>
+                  </>
                 ) : (
                   <span>{site.contact.emailPlaceholder}</span>
                 )}
               </li>
               <li>
                 {site.contact.phone ? (
-                  <a href={`tel:${site.contact.phone}`} className="link-underline">
-                    {site.contact.phoneDisplay || site.contact.phone}
-                  </a>
+                  <>
+                    <span className="text-muted-foreground">Phone: </span>
+                    <a href={`tel:${site.contact.phone}`} className="link-underline">
+                      {site.contact.phoneDisplay || site.contact.phone}
+                    </a>
+                  </>
                 ) : (
                   <span>{site.contact.phonePlaceholder}</span>
                 )}
@@ -70,7 +76,7 @@ function ContactPage() {
                     rel="noopener noreferrer"
                     className="link-underline"
                   >
-                    WhatsApp client care
+                    WhatsApp: {site.contact.phoneDisplay || site.contact.whatsappNumber}
                   </a>
                 ) : (
                   <span>{site.contact.whatsappPlaceholder}</span>
@@ -87,7 +93,7 @@ function ContactPage() {
                     aria-label={`Message client care on WhatsApp at ${site.contact.phoneDisplay || site.contact.phone}`}
                   >
                     <MessageCircle aria-hidden="true" />
-                    WhatsApp
+                    WhatsApp Us
                   </a>
                 </Button>
               ) : null}
@@ -98,7 +104,7 @@ function ContactPage() {
                     aria-label={`Call client care at ${site.contact.phoneDisplay || site.contact.phone}`}
                   >
                     <Phone aria-hidden="true" />
-                    Call
+                    Call Us
                   </a>
                 </Button>
               ) : null}
