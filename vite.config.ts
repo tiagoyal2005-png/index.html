@@ -44,14 +44,28 @@ const staticPages = [
     "introducing-dhun",
     "dressing-for-the-festive-season",
   ].map((slug) => `/journal/${slug}`),
-].map((path) => ({ path }));
+];
+
+const noindexPaths = new Set([
+  "/account",
+  "/wishlist",
+  "/bag",
+  "/checkout",
+  "/admin/crm",
+  "/admin/crm/leads",
+]);
+
+const pages = staticPages.map((path) => ({
+  path,
+  ...(noindexPaths.has(path) ? { sitemap: { exclude: true } } : {}),
+}));
 
 export default defineConfig({
   // GitHub Pages serves files only, so emit a complete static storefront.
   nitro: false,
   tanstackStart: {
     server: { entry: "server" },
-    pages: staticPages,
+    pages,
     prerender: {
       enabled: true,
       autoStaticPathsDiscovery: false,

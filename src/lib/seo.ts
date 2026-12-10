@@ -4,6 +4,7 @@ import {
   products,
   type Product,
 } from "@/data/catalog";
+import { seoOverrides } from "@/data/seo-overrides.js";
 import type { Tables } from "@/integrations/supabase/types";
 
 export type SeoSettings = Tables<"page_seo_settings">;
@@ -155,6 +156,13 @@ const staticPages: SeoPage[] = [
     "Talk to Kota Doria client care about choosing a saree, an existing order, made-to-order bridal pieces, or care and repair.",
     { og_title: "Contact & Client Care — Kota Doria", og_description: "Client care for sizing, orders, bridal commissions and saree care." },
   ),
+  page(
+    "page:/privacy-policy",
+    "/privacy-policy",
+    "Privacy Policy",
+    "Privacy Policy — Kota Doria Sarees",
+    "How Kota Doria Sarees handles contact enquiries, local shopping data, cookies, analytics and third-party services.",
+  ),
   page("page:/account", "/account", "Customer Account", "Your Account — Kota Doria", "Manage your Kota Doria customer account.", { indexable: false }),
   page("page:/bag", "/bag", "Shopping Bag", "Your Bag — Kota Doria", "Review the pieces in your shopping bag.", { indexable: false }),
   page("page:/checkout", "/checkout", "Checkout", "Checkout — Kota Doria", "Complete your Kota Doria order.", { indexable: false }),
@@ -178,7 +186,7 @@ function productPage(product: Product): SeoPage {
   );
 }
 
-export const seoPages: SeoPage[] = [
+const allSeoPages: SeoPage[] = [
   ...staticPages,
   ...collections.map((collection) =>
     page(
@@ -212,6 +220,22 @@ export const seoPages: SeoPage[] = [
     ),
   ),
 ];
+
+export const seoPages: SeoPage[] = allSeoPages.map((pageInfo) => {
+  const override = seoOverrides[pageInfo.page_path];
+  if (!override) return pageInfo;
+
+  return {
+    ...pageInfo,
+    defaults: {
+      ...pageInfo.defaults,
+      title: override.title,
+      description: override.description,
+      og_title: override.title,
+      og_description: override.description,
+    },
+  };
+});
 
 export function isSeoPageType(value: string): value is SeoPageType {
   return value === "page" || value === "product" || value === "collection" || value === "article";

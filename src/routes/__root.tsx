@@ -54,7 +54,9 @@ function setCanonical(url: string) {
 }
 
 function applySeoValues(page: SeoPage, values: SeoValues) {
-  const canonical = values.canonical_url || page.defaults.canonical_url;
+  const canonical = values.is_indexable
+    ? values.canonical_url || page.defaults.canonical_url
+    : "";
   const image = values.og_image;
   let validImage = "";
   if (image) {

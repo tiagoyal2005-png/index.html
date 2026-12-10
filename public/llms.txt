@@ -1,0 +1,23 @@
+# Kota Doria Sarees
+
+> Handwoven Kota Doria sarees and suit sets from Kota, Rajasthan.
+
+Kota Doria Sarees presents handwoven sarees and suit sets made by artisans of Kota, Rajasthan. The site shares information about the khat weave, the craft process, collections, and the people behind the textiles.
+
+## Pages
+
+- [Home](/): Brand overview and featured Kota Doria pieces.
+- [Shop](/shop): Sarees and suit sets across the current catalog.
+- [Kota Doria Suits](/suits): Handwoven suit sets.
+- [Collections](/collections): Overview of the five collections.
+- [Kshara — Everyday Kota](/collections/kshara): Everyday cotton weaves.
+- [Dhun — Contemporary Drapes](/collections/dhun): Contemporary Kota Doria styles.
+- [Aranya — Festive Weaves](/collections/aranya): Festive weaves with zari details.
+- [Vana — Restrained Zari](/collections/vana): Subtle zari styles.
+- [Anant — Bridal and Occasion](/collections/anant): Bridal and occasion pieces.
+- [Heritage](/heritage): Kota Doria heritage and weaving households of Kota.
+- [Craft and Process](/craft): The stages from thread and weave to finished cloth.
+- [Journal](/journal): Weave guides, artisan stories, and styling notes.
+- [What Makes a Saree Kota Doria?](/journal/what-makes-a-kota-doria-saree): A guide to the khat weave.
+- [Contact and Client Care](/contact): Support for product and order enquiries.
+- [Privacy Policy](/privacy-policy): How the website handles enquiries and shopping data.

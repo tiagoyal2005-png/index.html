@@ -9,4 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Public SEO metadata reads only published snapshots in the browser, while admin drafts use authenticated server functions; this keeps unpublished SEO text private without implying GitHub Pages can update static crawler HTML at runtime.
+- Public SEO metadata reads only published snapshots in the browser, admin drafts stay in authenticated server functions, and a shared route map updates prerendered HTML and sitemap output because GitHub Pages cannot update crawler HTML at runtime.
